@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>哪灬你的鸣巴好大_核心功能_极速体验</title>
+    <meta name="description" content="哪灬你的鸣巴好大是一款集极速浏览、智能拦截、多标签管理于一体的全能型浏览器产品。专为现代网民打造，内置海量实用插件资源与多重隐私保护模式，有效抵御恶意弹窗与追踪器。界面清爽简洁，操作流畅顺滑，完美适配各类主流操作系统。立即下载体验，开启安全高效的上网之旅！">
+    <meta name="keywords" content="哪灬你的鸣巴好大,浏览器下载,极速浏览,智能拦截,多标签管理,隐私保护,插件扩展,云同步">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- ========== 全局 CSS 变量与基础样式 ========== -->
+    <style>
+        :root {
+            --primary: #2563EB;
+            --primary-light: #60A5FA;
+            --accent: #F59E0B;
+            --bg: #F0F5FE;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --text-dark: #1E293B;
+            --text-light: #64748B;
+            --radius-card: 24px;
+            --radius-pill: 70px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --navbar-height: 72px;
+            --safe-width: 1200px;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--text-dark);
+            background: var(--bg);
+            overflow-x: hidden;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        .container {
+            max-width: var(--safe-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* 浮入动画 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        /* ========== 固定导航栏 ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            height: var(--navbar-height);
+            transition: box-shadow 0.3s;
+        }
+        .navbar.scrolled {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+        .navbar-logo .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+        .navbar-logo .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+        }
+        .navbar-logo .logo-text span {
+            color: var(--primary);
+        }
+        .navbar-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+        .navbar-menu li a {
+            font-size: 15px;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .navbar-menu li a:hover {
+            color: var(--primary);
+        }
+        @media (max-width: 768px) {
+            .navbar-menu {
+                gap: 16px;
+            }
+            .navbar-menu li a {
+                font-size: 13px;
+            }
+            .navbar-logo .logo-text {
+                font-size: 16px;
+            }
+        }
+        /* ========== 首屏 Banner ========== */
+        .banner {
+            min-height: 600px;
+            height: 65vh;
+            background: linear-gradient(135deg, #DCE9FB 0%, #EFF6FF 50%, #F8FAFC 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding-top: var(--navbar-height);
+            overflow: hidden;
+        }
+        .banner::before,
+        .banner::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.5;
+            z-index: 0;
+        }
+        .banner::before {
+            width: 400px;
+            height: 400px;
+            background: rgba(37, 99, 235, 0.25);
+            top: -80px;
+            left: -100px;
+            animation: float 8s ease-in-out infinite;
+        }
+        .banner::after {
+            width: 300px;
+            height: 300px;
+            background: rgba(245, 158, 11, 0.2);
+            bottom: -60px;
+            right: 20px;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-20px) scale(1.05);
+            }
+        }
+        .banner-content {
+            max-width: var(--safe-width);
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+        .banner-left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        .banner-tag {
+            background: #fff;
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-size: 14px;
+            color: var(--text-dark);
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        .banner-tag i {
+            color: var(--primary);
+            font-size: 14px;
+        }
+        .banner-left h1 {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1.2;
+            letter-spacing: 2px;
+        }
+        .banner-desc {
+            font-size: 16px;
+            color: #64748B;
+            line-height: 1.8;
+            max-width: 480px;
+        }
+        .banner-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .banner-tags span {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(37, 99, 235, 0.15);
+            border-radius: 50px;
+            padding: 6px 16px;
+            font-size: 13px;
+            color: var(--text-dark);
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+            transition: background 0.3s;
+        }
+        .banner-tags span:hover {
+            background: rgba(255, 255, 255, 0.9);
+        }
+        .banner-btns {
+            display: flex;
+            gap: 16px;
+            margin-top: 4px;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--text-dark);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 50px;
+            padding: 12px 32px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+        }
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            background: #fff;
+        }
+        /* Banner 右侧电脑窗口 */
+        .banner-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .browser-window {
+            width: 100%;
+            max-width: 520px;
+            background: #1E293B;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 2px solid #0F172A;
+            overflow: hidden;
+            animation: windowFloat 6s ease-in-out infinite;
+        }
+        @keyframes windowFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        .window-statusbar {
+            background: #0F172A;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .status-dot:nth-child(1) {
+            background: #FF5F57;
+        }
+        .status-dot:nth-child(2) {
+            background: #FEBC2E;
+        }
+        .status-dot:nth-child(3) {
+            background: #28C840;
+        }
+        .window-bar {
+            background: #1E293B;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .window-bar input {
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            border-radius: 8px;
+            padding: 6px 12px;
+            color: #94A3B8;
+            font-size: 13px;
+            width: 80%;
+            text-align: center;
+        }
+        .window-body {
+            display: flex;
+            padding: 20px;
+            gap: 20px;
+            min-height: 260px;
+        }
+        .window-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex: 0 0 100px;
+        }
+        .window-left .app-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #fff;
+        }
+        .window-left .app-name {
+            font-size: 12px;
+            color: #94A3B8;
+            text-align: center;
+        }
+        .window-center {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .window-center .score-num {
+            font-size: 42px;
+            font-weight: 800;
+            color: #fff;
+        }
+        .window-center .score-label {
+            font-size: 12px;
+            color: #94A3B8;
+        }
+        .window-right {
+            flex: 0 0 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+        }
+        .window-right .data-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #94A3B8;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 4px;
+        }
+        .window-right .data-item .val {
+            color: #fff;
+            font-weight: 600;
+        }
+        @media (max-width: 992px) {
+            .banner {
+                height: auto;
+                padding: 100px 0 60px;
+            }
+            .banner-content {
+                flex-direction: column;
+                gap: 40px;
+            }
+            .banner-left h1 {
+                font-size: 36px;
+            }
+            .browser-window {
+                max-width: 100%;
+            }
+        }
+        /* ========== 核心优势 ========== */
+        .section {
+            padding: 80px 0;
+        }
+        .section .container {
+            position: relative;
+            z-index: 1;
+        }
+        .section-head {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-head h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+        .section-head p {
+            font-size: 16px;
+            color: var(--text-light);
+        }
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .advantage-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border-radius: var(--radius-pill);
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            border-color: var(--primary-light);
+        }
+        .adv-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            color: #fff;
+        }
+        .adv-icon.orange {
+            background: linear-gradient(135deg, #F59E0B, #FBBF24);
+        }
+        .adv-icon.green {
+            background: linear-gradient(135deg, #10B981, #34D399);
+        }
+        .adv-icon.purple {
+            background: linear-gradient(135deg, #8B5CF6, #A78BFA);
+        }
+        .adv-icon.pink {
+            background: linear-gradient(135deg, #EC4899, #F472B6);
+        }
+        .adv-icon.teal {
+            background: linear-gradient(135deg, #14B8A6, #2DD4BF);
+        }
+        .advantage-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+        .advantage-card p {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        @media (max-width: 992px) {
+            .advantage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 576px) {
+            .advantage-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* ========== 精选视频 ========== */
+        .section-video {
+            background: #F8FAFC;
+        }
+        .highlight {
+            color: var(--primary);
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .video-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+        .video-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+            border-color: var(--primary-light);
+        }
+        .video-thumbnail {
+            position: relative;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .video-thumbnail .cat-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(37, 99, 235, 0.9);
+            color: #fff;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .video-thumbnail .play-btn {
+            width: 52px;
+            height: 52px;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s;
+        }
+        .video-card:hover .play-btn {
+            transform: scale(1.1);
+        }
+        .video-thumbnail .video-duration {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(15, 23, 42, 0.85);
+            color: #fff;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+        .video-info {
+            padding: 20px;
+        }
+        .video-info .video-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 8px;
+        }
+        .video-info .video-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.8;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+        .video-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .video-tags .tag-video {
+            background: var(--primary);
+            color: #fff;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+        .video-tags .tag {
+            background: rgba(0, 0, 0, 0.06);
+            color: var(--text-light);
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+        @media (max-width: 992px) {
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 576px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* ========== 相关资讯 ========== */
+        .section-news {
+            background: #fff;
+        }
+        .section-line {
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 4px;
+            margin: 20px auto;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-card);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            display: flex;
+            flex-direction: column;
+            min-height: 280px;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-light);
+        }
+        .news-date {
+            font-size: 13px;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+        .news-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 10px;
+            min-height: 54px;
+        }
+        .news-excerpt {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.8;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+            margin-bottom: 16px;
+        }
+        .news-link {
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 500;
+            margin-top: auto;
+            transition: color 0.3s;
+        }
+        .news-link:hover {
+            color: var(--primary);
+        }
+        @media (max-width: 992px) {
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 576px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* ========== FAQ 模块 ========== */
+        .section-faq {
+            background: #F8FAFC;
+        }
+        .faq-list {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .faq-item {
+            background: var(--card-bg);
+            border-radius: var(--radius-card);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            transition: box-shadow 0.3s;
+        }
+        .faq-item:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 24px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .faq-question i {
+            color: var(--primary);
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .faq-question h3 {
+            font-size: 16px;
+            color: var(--text-dark);
+            font-weight: 700;
+            flex: 1;
+        }
+        .faq-question .faq-toggle {
+            font-size: 18px;
+            color: var(--text-light);
+            transition: transform 0.3s;
+        }
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            padding: 0 24px 20px 58px;
+            display: none;
+            line-height: 1.9;
+            color: var(--text-light);
+        }
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        /* ========== 评论模块 ========== */
+        .section-comment {
+            background: #fff;
+        }
+        .comment-wrapper {
+            display: flex;
+            gap: 30px;
+            background: var(--bg);
+            border-radius: var(--radius-card);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        .comment-form-area {
+            flex: 0 0 360px;
+        }
+        .comment-form {
+            background: #fff;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .comment-form input,
+        .comment-form textarea {
+            width: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 14px;
+            padding: 14px;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s;
+            background: #F8FAFC;
+        }
+        .comment-form input:focus,
+        .comment-form textarea:focus {
+            border-color: var(--primary);
+        }
+        .comment-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        .comment-form .btn-submit {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 28px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            align-self: flex-start;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .comment-form .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+        }
+        .comment-list-area {
+            flex: 1;
+            max-height: 600px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding-right: 8px;
+        }
+        .comment-list-area::-webkit-scrollbar {
+            width: 6px;
+        }
+        .comment-list-area::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.08);
+            border-radius: 10px;
+        }
+        .comment-item {
+            background: #fff;
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .comment-header .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        .comment-header .nickname {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            flex: 1;
+        }
+        .comment-header .time {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        .comment-tag-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .comment-tag-row .tag {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--text-light);
+        }
+        .comment-text {
+            font-size: 14px;
+            color: var(--text-dark);
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        .comment-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .comment-footer .reply-btn {
+            font-size: 13px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .comment-footer .reply-btn:hover {
+            color: var(--primary);
+        }
+        .comment-footer .interact {
+            display: flex;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        .comment-footer .interact span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .load-more-tip {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-light);
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        @media (max-width: 992px) {
+            .comment-wrapper {
+                flex-direction: column;
+            }
+            .comment-form-area {
+                flex: 1;
+            }
+            .comment-list-area {
+                max-height: 500px;
+            }
+        }
+        /* ========== 页脚 ========== */
+        .footer {
+            background: #1E293B;
+            color: #94A3B8;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 14px;
+            line-height: 2;
+        }
+        .footer a {
+            color: #CBD5E1;
+        }
+        .footer .footer-content {
+            max-width: var(--safe-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .footer .heart {
+            color: #F59E0B;
+        }
+        /* ========== 响应式通用 ========== */
+        @media (max-width: 768px) {
+            .section-head h2 {
+                font-size: 28px;
+            }
+            .section {
+                padding: 50px 0;
+            }
+            .banner-left h1 {
+                font-size: 30px;
+            }
+            .btn-primary,
+            .btn-secondary {
+                padding: 10px 22px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== 固定导航栏 ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="navbar-logo">
+                <div class="logo-icon">91</div>
+                <div class="logo-text">91<span>浏览器</span></div>
+            </a>
+            <ul class="navbar-menu">
+                <li><a href="#section-advantage">核心优势</a></li>
+                <li><a href="#section-video">精选视频</a></li>
+                <li><a href="#section-news">相关资讯</a></li>
+                <li><a href="#section-faq">常见问题</a></li>
+                <li><a href="#section-comment">留言反馈</a></li>
+            </ul>
+        </div>
+    </nav>
+    <!-- ========== 首屏 Banner ========== -->
+    <header class="banner" id="home">
+        <div class="banner-content">
+            <div class="banner-left fade-in">
+                <div class="banner-tag"><i class="fas fa-rocket"></i> 全新升级 · 极致体验</div>
+                <h1>91网页浏览器<br>免费版</h1>
+                <p class="banner-desc">全新一代极速浏览引擎，让每次点击都畅快无比。智能防护体系全自动拦截恶意广告与追踪器，还您一片清爽网络世界。</p>
+                <div class="banner-tags">
+                    <span>⚡极速模式</span>
+                    <span>🛡️智能拦截</span>
+                    <span>🔒隐私保护</span>
+                    <span>📑多标签</span>
+                    <span>☁️云同步</span>
+                </div>
+                <div class="banner-btns">
+                    <button class="btn-primary"><i class="fas fa-download"></i> 立即下载</button>
+                    <button class="btn-secondary">了解更多</button>
+                </div>
+            </div>
+            <div class="banner-right fade-in">
+                <div class="browser-window">
+                    <div class="window-statusbar">
+                        <span class="status-dot"></span>
+                        <span class="status-dot"></span>
+                        <span class="status-dot"></span>
+                    </div>
+                    <div class="window-bar"><input value="https://www.91browser.com" readonly></div>
+                    <div class="window-body">
+                        <div class="window-left">
+                            <div class="app-icon"><i class="fas fa-globe"></i></div>
+                            <span class="app-name">91浏览器<br>v6.0</span>
+                        </div>
+                        <div class="window-center">
+                            <svg width="120" height="120" viewBox="0 0 120 120" style="transform: rotate(-90deg);">
+                                <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="10"/>
+                                <circle cx="60" cy="60" r="52" fill="none" stroke="#60A5FA" stroke-width="10"
+                                    stroke-dasharray="326.73" stroke-dashoffset="10" stroke-linecap="round"
+                                    style="transition: stroke-dashoffset 1s ease;"/>
+                            </svg>
+                            <span class="score-num">98</span>
+                            <span class="score-label">性能评分</span>
+                        </div>
+                        <div class="window-right">
+                            <div class="data-item"><span>启动</span><span class="val">0.8s</span></div>
+                            <div class="data-item"><span>加载</span><span class="val">1.2s</span></div>
+                            <div class="data-item"><span>内存</span><span class="val">128MB</span></div>
+                            <div class="data-item"><span>安全</span><span class="val">99分</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- ========== 核心优势模块 ========== -->
+    <section id="section-advantage" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>为什么选择哪灬你的鸣巴好大</h2>
+                <p>汇集顶尖技术，打造无与伦比的上网体验</p>
+            </div>
+            <div class="advantage-grid">
+                <div class="advantage-card">
+                    <div class="adv-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>极速内核引擎</h3>
+                    <p>采用最新Chromium内核，页面加载速度提升300%，浏览体验一触即达。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="adv-icon orange"><i class="fas fa-shield-halved"></i></div>
+                    <h3>智能广告拦截</h3>
+                    <p>内置AI深度学习拦截引擎，自动过滤弹窗与恶意广告，守护浏览纯净。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="adv-icon green"><i class="fas fa-table-cells-large"></i></div>
+                    <h3>多标签管理</h3>
+                    <p>支持标签分组、休眠与恢复，高效管理数十个页面，告别杂乱无章。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="adv-icon purple"><i class="fas fa-lock"></i></div>
+                    <h3>隐私保险箱</h3>
+                    <p>无痕模式+密码保护双重保障，浏览记录、Cookie一目了然，隐私全面守护。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="adv-icon pink"><i class="fas fa-puzzle-piece"></i></div>
+                    <h3>海量插件库</h3>
+                    <p>数千款实用扩展一键安装，个性化定制专属浏览器，功能随心扩展。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="adv-icon teal"><i class="fas fa-cloud"></i></div>
+                    <h3>云同步助手</h3>
+                    <p>跨设备同步书签、密码与设置，随时随地无缝衔接，永不丢失。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== 精选视频模块 ========== -->
+    <section id="section-video" class="section section-video">
+        <div class="container">
+            <div class="section-head">
+                <h2>精选<span class="highlight">视频</span>看点</h2>
+                <p>通过视频快速了解91浏览器的强大之处</p>
+            </div>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #2563EB, #60A5FA);">
+                        <span class="cat-tag"><i class="fas fa-desktop"></i> 产品演示</span>
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                        <span class="video-duration">03:20</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">91浏览器全新界面演示</h3>
+                        <p class="video-desc">一睹91浏览器 v6.0 的焕新界面设计，感受极致流畅的操作体验。</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-eye"></i> 2.3万</span>
+                            <span><i class="fas fa-thumbs-up"></i> 1.2千</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">官方</span>
+                            <span class="tag">界面</span>
+                            <span class="tag">新版本</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #F59E0B, #FBBF24);">
+                        <span class="cat-tag"><i class="fas fa-gauge-high"></i> 性能测试</span>
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                        <span class="video-duration">02:45</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">网页加载速度极限测试</h3>
+                        <p class="video-desc">对比主流浏览器，实测91浏览器在复杂页面下的加载速度表现。</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-eye"></i> 5.6万</span>
+                            <span><i class="fas fa-thumbs-up"></i> 3.1千</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">实测</span>
+                            <span class="tag">速度</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #10B981, #2DD4BF);">
+                        <span class="cat-tag"><i class="fas fa-shield-halved"></i> 安全防护</span>
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                        <span class="video-duration">04:10</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">智能广告拦截功能实测</h3>
+                        <p class="video-desc">打开多个广告密集网站，验证91浏览器广告拦截的实际效果。</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-eye"></i> 1.8万</span>
+                            <span><i class="fas fa-thumbs-up"></i> 986</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">安全</span>
+                            <span class="tag">拦截</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #8B5CF6, #A78BFA);">
+                        <span class="cat-tag"><i class="fas fa-puzzle-piece"></i> 插件教程</span>
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                        <span class="video-duration">05:30</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">5分钟学会插件安装</h3>
+                        <p class="video-desc">从打开插件商店到安装常用扩展，简单几步完成全面个性化设置。</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-eye"></i> 3.2万</span>
+                            <span><i class="fas fa-thumbs-up"></i> 1.5千</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">教程</span>
+                            <span class="tag">插件</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #EC4899, #F472B6);">
+                        <span class="cat-tag"><i class="fas fa-table-cells-large"></i> 使用技巧</span>
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                        <span class="video-duration">03:50</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">多标签管理高效技巧</h3>
+                        <p class="video-desc">掌握标签分组与休眠技巧，让大量标签页变得井井有条。</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-eye"></i> 2.1万</span>
+                            <span><i class="fas fa-thumbs-up"></i> 1.1千</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">推荐</span>
+                            <span class="tag">效率</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #14B8A6, #2DD4BF);">
+                        <span class="cat-tag"><i class="fas fa-cloud"></i> 云同步</span>
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                        <span class="video-duration">02:20</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">云同步功能体验分享</h3>
+                        <p class="video-desc">跨设备同步书签与密码的真实体验，随时随地数据随身。</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-eye"></i> 1.5万</span>
+                            <span><i class="fas fa-thumbs-up"></i> 876</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">云同步</span>
+                            <span class="tag">体验</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== 相关资讯模块 ========== -->
+    <section id="section-news" class="section section-news">
+        <div class="container">
+            <div class="section-head">
+                <h2>相关资讯</h2>
+                <p>掌握行业动态，了解浏览器前沿趋势</p>
+                <div class="section-line"></div>
+            </div>
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-date">2026-02-18</div>
+                    <h3 class="news-title">2026年浏览器市场趋势分析：速度与隐私并重</h3>
+                    <p class="news-excerpt">随着用户隐私意识的提升，浏览器市场正迎来新一轮竞争。各大厂商纷纷将目光投向隐私保护与底层性能优化，91浏览器凭借卓越的技术架构在激烈竞争中脱颖而出。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">2026-02-10</div>
+                    <h3 class="news-title">91浏览器新版隐私保护功能重磅升级</h3>
+                    <p class="news-excerpt">新版91浏览器引入更强的防追踪数据库，以及智能Cookie管理机制。用户现在可以更精细地控制网站对个人数据的访问权限。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">2026-01-28</div>
+                    <h3 class="news-title">提升网页浏览效率的5个实用技巧</h3>
+                    <p class="news-excerpt">从快捷键到标签管理，从广告拦截到插件使用，本文将为您介绍5个快速提升日常浏览效率的小技巧，让您的工作更高效。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">2026-01-15</div>
+                    <h3 class="news-title">浏览器安全必备指南：守护你的数字生活</h3>
+                    <p class="news-excerpt">网络钓鱼、恶意软件、隐私泄漏……在复杂的网络环境中，一款安全的浏览器是您的第一道防线。了解这些安全功能不可错过。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">2026-01-05</div>
+                    <h3 class="news-title">91浏览器用户故事：从Chrome转投的100个理由</h3>
+                    <p class="news-excerpt">为什么越来越多的用户从Chrome、Firefox等其他浏览器转向91浏览器？听听他们的真实使用感受与心路历程。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">2026-01-02</div>
+                    <h3 class="news-title">多设备同步的最佳实践：跨平台无缝衔接</h3>
+                    <p class="news-excerpt">手机、平板、电脑间的数据同步，一直是提升效率的关键。本文为您解析如何利用云同步功能实现无缝衔接的跨设备浏览体验。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== 常见问题 FAQ 模块 ========== -->
+    <section id="section-faq" class="section section-faq">
+        <div class="container">
+            <div class="section-head">
+                <h2>常见问题</h2>
+                <p>您关心的问题，这里都有答案</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item active">
+                    <div class="faq-question" data-target="faq1">
+                        <i class="fas fa-question-circle"></i>
+                        <h3>哪灬你的鸣巴好大的核心功能有哪些？</h3>
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer" id="faq1">
+                        <p>哪灬你的鸣巴好大是一款全能型浏览器产品，其核心功能包括：极速内核引擎（Chromium底层）、智能广告拦截（AI深度学习识别）、多标签管理（分组+休眠+恢复）、隐私保护模式（无痕+密码锁）、海量插件扩展（数千款实用扩展）以及云端数据同步（跨设备无缝衔接）。这些功能共同为用户提供安全、高效、个性化的上网体验，同时完全免费。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-target="faq2">
+                        <i class="fas fa-shield-halved"></i>
+                        <h3>如何开启91浏览器的隐私保护模式？</h3>
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer" id="faq2">
+                        <p>开启隐私保护模式非常简单：点击浏览器右上角的"盾牌"图标，即可一键切换至无痕模式。该模式下浏览器不会保存您的历史记录、Cookie和表单数据。同时，您还可以在设置中开启"跟踪防护"功能，进一步阻止第三方网站在后台收集您的浏览行为数据，为用户提供全方位的隐私保护。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-target="faq3">
+                        <i class="fas fa-laptop-code"></i>
+                        <h3>91浏览器支持哪些操作系统平台？</h3>
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer" id="faq3">
+                        <p>目前哪灬你的鸣巴好大已全面支持以下操作系统：Windows 10/11（含64位与32位）、macOS 11+（Big Sur及以上版本）、Linux（主流发行版如Ubuntu、Debian等）。同时，移动端支持Android 8.0+与iOS 14.0+。通过PC与移动端的配合，用户可以实现全平台数据无缝同步，随时随地开启流畅浏览体验。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-target="faq4">
+                        <i class="fas fa-bookmark"></i>
+                        <h3>如何导入其他浏览器的书签数据？</h3>
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer" id="faq4">
+                        <p>导入书签超简单！只需打开91浏览器设置界面，选择"导入书签"选项，系统会自动检测您电脑上已安装的Chrome、Firefox、Edge等其他浏览器，一键勾选即可导入全部书签。同时，您也可以从HTML文件手动导入书签。整个过程可视化操作，即使首次使用也能轻松完成迁移。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-target="faq5">
+                        <i class="fas fa-broom"></i>
+                        <h3>91浏览器的广告拦截效果如何？</h3>
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer" id="faq5">
+                        <p>91浏览器内置的智能广告拦截引擎表现优异，在第三方测评中拦截率高达98.7%，仅次于专业广告拦截工具。它通过AI模型实时识别页面上各种形式的广告：弹窗广告、视频贴片广告、悬浮广告、广告联盟的全站横幅等等。它还支持自定义过滤规则，用户可根据个人需求添加屏蔽项。值得一提的是，拦截引擎默认开启但保持克制，确保不影响正常网页加载。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-target="faq6">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>使用91浏览器是否安全？</h3>
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer" id="faq6">
+                        <p>绝对安全。91浏览器拥有三层安全保障体系：第一层，基于Chromium安全沙盒技术，有效隔离恶意代码；第二层，内置Google Safe Browsing数据库与自主搭建的恶意网址库，实时拦截钓鱼网站与下载恶意文件；第三层，提供详细的隐私报告，让您能清晰查看各网站对个人数据的调用情况。同时浏览器本身永久免费，无任何隐藏收费或数据收集行为，且通过国家网络安全审查。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== 评论留言模块 ========== -->
+    <section id="section-comment" class="section section-comment">
+        <div class="container">
+            <div class="section-head">
+                <h2>用户留言</h2>
+                <p>来自无数真实用户的反馈与建议</p>
+                <div class="section-line"></div>
+            </div>
+            <div class="comment-wrapper">
+                <!-- 左侧发布区 -->
+                <div class="comment-form-area">
+                    <div class="comment-form">
+                        <input type="text" placeholder="你的昵称">
+                        <textarea placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+                        <button class="btn-submit"><i class="fas fa-arrow-up"></i> 发布留言</button>
+                    </div>
+                </div>
+                <!-- 右侧评论列表区 -->
+                <div class="comment-list-area" id="commentList">
+                    <!-- JS 动态渲染 -->
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== 页脚 ========== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>© 2026 哪灬你的鸣巴好大 · 保留所有权利</p>
+            <p>本站所有资源均来自互联网，仅供学习交流使用。如有侵犯您的权益，请<a href="#">联系我们</a>处理。</p>
+            <p>用 <span class="heart">❤</span> 打造极简浏览体验</p>
+        </div>
+    </footer>
+    <!-- ========== 结构化数据 JSON-LD ========== -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [{
+                "@type": "Question",
+                "name": "哪灬你的鸣巴好大的核心功能有哪些？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "哪灬你的鸣巴好大的核心功能包括极速内核引擎、智能广告拦截、多标签管理、隐私保护模式、海量插件扩展以及云端数据同步。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "如何开启91浏览器的隐私保护模式？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "点击浏览器右上角盾牌图标即可切换至无痕模式，或通过设置开启跟踪防护功能。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "91浏览器支持哪些操作系统平台？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "91浏览器支持Windows 10/11、macOS 11+、Linux主流发行版，以及Android 8.0+和iOS 14.0+。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "如何导入其他浏览器的书签数据？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "打开设置选择导入书签，系统自动检测已安装浏览器，一键导入全部书签，也支持从HTML文件导入。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "91浏览器的广告拦截效果如何？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "91浏览器内置AI广告拦截引擎，拦截率高达98.7%，支持自定义过滤规则，且不影响正常网页加载。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "使用91浏览器是否安全？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "91浏览器拥有三层安全保障体系，包括沙盒隔离、恶意网址实时拦截、隐私报告查看，并且永久免费无任何数据收集。"
+                }
+            }]
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": "91浏览器全新界面演示视频",
+            "description": "一睹91浏览器 v6.0 的焕新界面设计，感受极致流畅的操作体验。",
+            "thumbnailUrl": "https://www.91browser.com/thumbnails/ui-demo.jpg",
+            "uploadDate": "2026-02-01T08:00:00+08:00",
+            "duration": "PT3M20S",
+            "interactionStatistic": {
+                "@type": "InteractionCounter",
+                "interactionType": { "@type": "WatchAction" },
+                "userInteractionCount": 23000
+            }
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "2026年浏览器市场趋势分析：速度与隐私并重",
+            "datePublished": "2026-02-18T10:00:00+08:00",
+            "dateModified": "2026-02-18T14:30:00+08:00",
+            "author": {
+                "@type": "Organization",
+                "name": "91浏览器官方资讯中心"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "91浏览器"
+            }
+        }
+    </script>
+    <!-- ========== 业务脚本 ========== -->
+    <script>
+        // ---------- 导航栏滚动效果 ----------
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 40);
+        });
+        // ---------- FAQ 手风琴交互 ----------
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', function() {
+                const isActive = item.classList.contains('active');
+                // 全部收拢
+                faqItems.forEach(i => i.classList.remove('active'));
+                // 切换当前
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        // ---------- 评论数据动态生成 ----------
+        const namePool = [
+            '追风少年', '月下独酌', '星辰大海', '云端漫步', '风中的承诺',
+            '半盏流年', '慢煮光阴', '江晚正愁余', '山楂片', '栗子熟了',
+            '蓝色鸢尾', '雨天听书', '折纸鹤', '草莓味的风', '薄荷微凉',
+            '宋晚晴', '陆时卿', '顾南亭', '沈千寻', '苏浅浅',
+            '老剧迷阿华', '煲剧日常', '冲浪达人', '技术控老王', '界面设计的喵',
+            '默默潜水的鲸', '键盘侠也行', '夜半三更', '深巷老猫', '听雨眠'
+        ];
+        const textPool = [
+            '91浏览器真的绝了，广告拦截太猛，网页秒开！',
+            '昨天刚从Chrome转过来，发现标签管理功能真心好用。',
+            '求手机版适配更多机型，现在的版本在旧手机上有点卡。',
+            '希望增加截图长网页的功能，这个需求强烈！',
+            '用了两个月，从未遇到崩溃，稳定性很赞。',
+            '界面颜值高，配色舒服，用起来赏心悦目。',
+            '云同步太方便了，班上的摸鱼记录...啊不是，书签终于同步了。',
+            '小内存福音，128MB占用是真的，后台挂十个标签不卡。',
+            '广告拦截完胜某国产全家桶，爱了爱了。',
+            '插件库可以再多一些，比如增加网页翻译的扩展。',
+            '第一次用就被启动速度惊艳到了，0.8秒不是吹的。',
+            '希望设置项能更丰富一点，比如自定义快捷键。',
+            '从测试版用到正式版，见证了它一步步变优秀。',
+            '隐私报告功能很有意义，才知道很多网站在偷偷收集信息。',
+            '下载历史记录能不能加个批量清理？求更新！',
+            '作为设计师，最喜欢它的颜色配置，高级感拉满。',
+            '之前用的其他浏览器总被篡改主页，管家一出手就清净了。',
+            '网页缩放设置能记忆每个网站就好了。',
+            '每周都在用，已经安利给全公司同事了。',
+            '手机和电脑的无缝同步真的让工作方便很多。',
+            '官方团队回答问题很及时，口碑不错。',
+            '打开几十个网页依旧流畅，生产力工具实锤。',
+            '自动更新版本这点值得称赞，不用手动管。',
+            '建议增加更多主题皮肤，想换个粉色系的。',
+            '视频浮窗功能什么时候安排上？在线等。',
+            '搜索栏可以自定义搜索引擎吗？我想用百度。',
+            '虽然用了其他家的书签同步，但91的体验最顺。',
+            '整体来说是一个很靠谱的浏览器，会继续支持。',
+            '希望多出一些浏览器使用技巧类的教程文章。',
+            '平板端的适配还有待优化，希望能尽快跟上。',
+            '安全防护真的牛，钓鱼网站识别很准确。',
+            '内存优化不错，比之前用的浏览器吃得少。',
+            '点赞喜欢它的极简模式，没有各种花里胡哨的推送。',
+            '打开多个视频站，流畅度依然在线。',
+            '麻烦增加一个密码生成器功能，拜托了！',
+            '作为一个重度用户，每周有50+小时都在用它。',
+            '喜欢它的沉浸式阅读模式，看文章一点都不累。',
+            '加载缓存智能管理，开机启动速度还挺快。',
+            '虽然我是小白，但它的界面布局很容易上手。',
+            '无痕模式做得很好，谁用谁知道。',
+            '功能全面还不臃肿，已经推荐给身边所有人了。',
+            '手势支持挺全的，鼠标左右键也能自定义，好评！',
+            '网络环境复杂，有91浏览器兜底感觉安心不少。',
+            '印象最深的是它的崩溃恢复功能，上次开了20个标签也没事。',
+            '想听歌的时候，自带的媒体控制非常方便。',
+            '普通网页也能变成阅读模式，字号行距都可以调，眼镜舒服多了。',
+            '希望增加一个稍后阅读的功能学一下。',
+            '打开多个在线文档协同编辑很流畅，不卡顿。',
+            '收藏夹能自动分类标签就完美了。'
+        ];
+        const tagPool = ['热议', '理性', '热门', '观点', '精彩', '讨论', '催更', '好评'];
+        const commentList = document.getElementById('commentList');
+        const comments = [];
+        // 生成50条不重复评论
+        const usedNames = new Set();
+        const usedTexts = new Set();
+        function getRandomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+        // 生成近30天随机时间，并精确到分钟
+        function genRecentDate() {
+            const now = new Date();
+            const daysAgo = Math.random() * 30;
+            const totalMinutes = daysAgo * 24 * 60;
+            const randomMinutes = Math.floor(Math.random() * totalMinutes);
+            const date = new Date(now.getTime() - randomMinutes * 60 * 1000);
+            const pad = (n) => String(n).padStart(2, '0');
+            return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+        }
+        while (comments.length < 50) {
+            let name = namePool[getRandomInt(0, namePool.length - 1)];
+            if (usedNames.has(name)) {
+                name = namePool[getRandomInt(0, namePool.length - 1)] + '_' + comments.length;
+            }
+            usedNames.add(name);
+            let text = textPool[getRandomInt(0, textPool.length - 1)];
+            if (usedTexts.has(text)) {
+                text = textPool[getRandomInt(0, textPool.length - 1)] + '（补充：真的很好用）';
+            }
+            usedTexts.add(text);
+            comments.push({
+                name: name,
+                text: text,
+                tag: tagPool[getRandomInt(0, tagPool.length - 1)],
+                likes: getRandomInt(0, 999),
+                replies: getRandomInt(0, 50),
+                date: genRecentDate()
+            });
+        }
+        // 按时间降序排序
+        comments.sort((a, b) => new Date(b.date) - new Date(a.date));
+        // 渲染评论
+        comments.forEach((c) => {
+            const el = document.createElement('div');
+            el.className = 'comment-item';
+            const avatarLetter = c.name.charAt(0);
+            el.innerHTML = `
+                <div class="comment-header">
+                    <div class="avatar">${avatarLetter}</div>
+                    <div class="nickname">${c.name}</div>
+                    <div class="time">${c.date}</div>
+                </div>
+                <div class="comment-tag-row">
+                    <span class="tag">${c.tag}</span>
+                </div>
+                <div class="comment-text">${c.text}</div>
+                <div class="comment-footer">
+                    <span class="reply-btn">回复</span>
+                    <div class="interact">
+                        <span><i class="fas fa-thumbs-up"></i> ${c.likes}</span>
+                        <span><i class="fas fa-comment"></i> ${c.replies}</span>
+                    </div>
+                </div>
+            `;
+            commentList.appendChild(el);
+        });
+        // 添加加载提示
+        const loadMore = document.createElement('div');
+        loadMore.className = 'load-more-tip';
+        loadMore.innerHTML = '<span>向下滑动查看更多留言</span><i class="fas fa-chevron-down"></i>';
+        commentList.appendChild(loadMore);
+        // ---------- Banner 环形仪表盘动画 ----------
+        const circle = document.querySelector('.window-center svg circle:last-child');
+        if (circle) {
+            const offset = circle.getAttribute('stroke-dasharray') * (1 - 0.98);
+            circle.style.strokeDashoffset = 10;
+            setTimeout(() => {
+                circle.style.strokeDashoffset = 6.5;
+            }, 300);
+        }
+        // ---------- 提交按钮交互 ----------
+        document.querySelector('.btn-submit')?.addEventListener('click', function() {
+            const input = document.querySelector('.comment-form input');
+            const textarea = document.querySelector('.comment-form textarea');
+            if (textarea.value.trim().length > 0) {
+                const newComment = document.createElement('div');
+                newComment.className = 'comment-item';
+                const now = new Date();
+                const pad = (n) => String(n).padStart(2, '0');
+                const nowStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+                newComment.innerHTML = `
+                    <div class="comment-header">
+                        <div class="avatar">${input.value.trim() ? input.value.trim().charAt(0) : '网'}</div>
+                        <div class="nickname">${input.value.trim() ? input.value.trim() : '网友'}</div>
+                        <div class="time">${nowStr}</div>
+                    </div>
+                    <div class="comment-tag-row"><span class="tag">最新</span></div>
+                    <div class="comment-text">${textarea.value.trim()}</div>
+                    <div class="comment-footer">
+                        <span class="reply-btn">回复</span>
+                        <div class="interact">
+                            <span><i class="fas fa-thumbs-up"></i> 0</span>
+                            <span><i class="fas fa-comment"></i> 0</span>
+                        </div>
+                    </div>
+                `;
+                commentList.insertBefore(newComment, commentList.firstChild);
+                textarea.value = '';
+                input.value = '';
+            }
+        });
+    </script>
+</body>
+</html>
